@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 帧级瞬时资源线性分配池，按 2 的幂对齐保留显存块，超限时保持游标不回绕、不破坏既有分配。",
+  "domain": "申请大小、对齐(1/3/16/64)与池剩余容量共 24 组瞬时分配验证。",
+  "mutant": [
+    "    if end_off > pool.capacity {",
+    "    if end_off > pool.capacity + 64 {"
+  ]
+}

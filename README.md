@@ -1,6 +1,6 @@
 # k-render-transient
 
-K1477 · 瞬时资源池 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1477 · 瞬时资源池 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 帧级瞬时资源线性分配池，按 2 的幂对齐保留显存块，超限时保持游标不回绕、不破坏既有分配。
 
@@ -11,7 +11,7 @@ K1477 · 瞬时资源池 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import render_transient;`：
 
 ```sh
-k add kense-labs/k-render-transient --version "^0.1.0"
+k add kense-labs/k-render-transient --version "^0.1.1"
 k lock
 k audit
 ```

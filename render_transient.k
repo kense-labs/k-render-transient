@@ -1,7 +1,7 @@
 namespace render_transient;
 
 import std;
-import .internal.core;
+import .internal.render_transient_core;
 
 struct TransientPool {
     capacity:    i64 = 256,
@@ -24,10 +24,10 @@ fn transient_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn reserve_transient(pool: TransientPool&, size: i64, align: i64) -> TransientSlice {
-    if size <= 0 || !core::is_pow2(align) || align > 256 {
+    if size <= 0 || !render_transient_core::is_pow2(align) || align > 256 {
         return TransientSlice { ok: false, rc: 1, .. };
     }
-    let off = core::align_up(pool.cursor, align);
+    let off = render_transient_core::align_up(pool.cursor, align);
     let end_off = off + size;
     if end_off > pool.capacity {
         return TransientSlice { ok: false, rc: 2, .. };

@@ -1,6 +1,6 @@
 package {
     name = "render_transient"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K1477 K 瞬时资源池 (图形与媒体 / 渲染与后端)"

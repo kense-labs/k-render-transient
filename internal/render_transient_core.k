@@ -1,4 +1,4 @@
-namespace core;
+namespace render_transient_core;
 
 import std;
 

@@ -16,14 +16,14 @@ struct TransientSlice {
     size:   i64  = 0,
 }
 
-fn transient_diagnostic(rc: i64) -> const u8[:] {
+inline fn transient_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_size_or_alignment"; }
     if rc == 2 { return "transient_pool_exhausted"; }
     return "unknown_error";
 }
 
-fn reserve_transient(pool: TransientPool&, size: i64, align: i64) -> TransientSlice {
+inline fn reserve_transient(pool: TransientPool&, size: i64, align: i64) -> TransientSlice {
     if size <= 0 || !render_transient_core::is_pow2(align) || align > 256 {
         return TransientSlice { ok: false, rc: 1, .. };
     }
